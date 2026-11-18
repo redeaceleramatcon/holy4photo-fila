@@ -1,0 +1,14 @@
+.env*
+reels/
+revisao/
+__pycache__/
+*.pyc
+.DS_Store
+fotos/h010.jpg
+fotos/h014.jpg
+fotos/h053.jpg
+fotos/h059.jpg
+fotos/h060.jpg
+fotos/h088.jpg
+fotos/h098.jpg
+fotos/h122.jpg

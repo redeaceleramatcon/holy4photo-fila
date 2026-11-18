@@ -1,0 +1,55 @@
+name: Postar no Instagram
+
+on:
+  schedule:
+    # 19:15 em Brasilia (UTC-3) = 22:15 UTC: domingo, segunda, quarta e sexta.
+    # O script monta o Reel, envia ao Instagram e publica as 20:00 em ponto.
+    - cron: '15 22 * * 0,1,3,5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Teste: monta o video e confere a conta, sem postar'
+        type: boolean
+        default: true
+      forcar:
+        description: 'Ignorar o dia da semana e a data de inicio (so para testes)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: postar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar Pillow e ffmpeg
+        run: |
+          pip install pillow
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -y && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version | head -1
+      - name: Postar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          FORCAR: ${{ inputs.forcar && 'true' || 'false' }}
+        run: python postar.py
+      - name: Guardar o estado da fila
+        run: |
+          git config user.name "holy4photo-bot"
+          git config user.email "holy4photo-bot@users.noreply.github.com"
+          if ! git diff --quiet -- fila.json; then
+            git add fila.json
+            git commit -m "Fila: foto postada"
+            git push
+          fi
