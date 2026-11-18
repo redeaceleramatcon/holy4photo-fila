@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 import ig_publish as ig  # noqa: E402
 
 TZ = ZoneInfo('America/Sao_Paulo')
-INICIO = datetime.date(2026, 11, 20)
+INICIO = datetime.date(2026, 11, 18)
 DIAS = (0, 2, 4, 6)  # segunda, quarta, sexta, domingo
 HORA, MINUTO = 20, 0
 DRY = os.environ.get('DRY_RUN', '').lower() == 'true'
