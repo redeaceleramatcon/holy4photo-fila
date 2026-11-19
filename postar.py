@@ -25,6 +25,9 @@ TZ = ZoneInfo('America/Sao_Paulo')
 INICIO = datetime.date(2026, 11, 18)
 DIAS = (0, 2, 4, 6)  # segunda, quarta, sexta, domingo
 HORA, MINUTO = 20, 0
+# Credito do aparelho em todos os posts: 'Foto:' abaixo da legenda em portugues, 'Photo:' abaixo da em ingles.
+CREDITO_PT = 'Foto: Iphone 17 Pro Max'
+CREDITO_EN = 'Photo: Iphone 17 Pro Max'
 DRY = os.environ.get('DRY_RUN', '').lower() == 'true'
 FORCAR = os.environ.get('FORCAR', '').lower() == 'true'
 
@@ -69,7 +72,9 @@ def main():
     for campo in ('legenda_pt', 'legenda_en', 'hashtags'):
         if not m.get(campo):
             raise SystemExit(f"Foto {m['id']} sem {campo}")
-    caption = f"{m['legenda_pt']}\n\n{m['legenda_en']}\n\n{m['hashtags']}"
+    pt = m['legenda_pt'] if 'Iphone 17 Pro Max' in m['legenda_pt'] else f"{m['legenda_pt']}\n{CREDITO_PT}"
+    en = m['legenda_en'] if 'Iphone 17 Pro Max' in m['legenda_en'] else f"{m['legenda_en']}\n{CREDITO_EN}"
+    caption = f"{pt}\n\n{en}\n\n{m['hashtags']}"
     print('proxima:', m['id'], m['original'], '| legenda com', len(caption), 'caracteres')
 
     with tempfile.TemporaryDirectory() as tmp:
