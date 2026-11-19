@@ -2,9 +2,15 @@ name: Postar no Instagram
 
 on:
   schedule:
-    # 19:15 em Brasilia (UTC-3) = 22:15 UTC: domingo, segunda, quarta e sexta.
-    # O script monta o Reel, envia ao Instagram e publica as 20:00 em ponto.
-    - cron: '15 22 * * 0,1,3,5'
+    # Domingo, segunda, quarta e sexta. O GitHub pode ATRASAR agendamentos (em 18/11 atrasou ~5 h),
+    # entao ha varios disparos a partir das 17:00 de Brasilia (UTC-3). O primeiro que comecar faz tudo
+    # (monta o Reel, envia e publica as 20:00 em ponto); os outros veem que ja postou hoje e saem.
+    - cron: '7 20 * * 0,1,3,5'   # 17:07 BRT
+    - cron: '37 20 * * 0,1,3,5'  # 17:37 BRT
+    - cron: '7 21 * * 0,1,3,5'   # 18:07 BRT
+    - cron: '37 21 * * 0,1,3,5'  # 18:37 BRT
+    - cron: '17 22 * * 0,1,3,5'  # 19:17 BRT
+    - cron: '47 22 * * 0,1,3,5'  # 19:47 BRT
   workflow_dispatch:
     inputs:
       dry_run:
@@ -26,7 +32,7 @@ permissions:
 jobs:
   postar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
