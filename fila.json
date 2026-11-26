@@ -1713,5 +1713,47 @@
   "lote": 2,
   "posicao": 47,
   "motivo": "quase identica a h121 (estrada); pedido do dono em 18/11"
+ },
+ {
+  "id": "h123",
+  "arquivo": "h123.jpg",
+  "original": "15953314-B721-4873-9DD3-B2181560522F.PNG",
+  "origem": "lote2",
+  "w": 941,
+  "h": 1672,
+  "status": "aprovada",
+  "legenda_pt": "Shiva é uma das principais divindades do hinduísmo, venerado como o transformador: aquele que dissolve o que passou para que algo novo possa nascer. Cada cultura guarda a sua forma de se aproximar do sagrado, e respeitá-la é reconhecer a dignidade de quem ora, mesmo quando a fé é diferente da nossa.",
+  "legenda_en": "Shiva is one of the principal deities of Hinduism, revered as the transformer: the one who dissolves what has passed so something new can be born. Every culture keeps its own way of drawing near to the sacred, and honoring it is recognizing the dignity of those who pray, even when their faith is not ours.",
+  "hashtags": "#holy4photo #fotografia #photography #hinduismo #shiva #cultura #respeito",
+  "lote": 6,
+  "posicao": null
+ },
+ {
+  "id": "h124",
+  "arquivo": "h124.jpg",
+  "original": "Músico em Êxtase no Palco.png",
+  "origem": "lote2",
+  "w": 941,
+  "h": 1672,
+  "status": "legenda_proposta",
+  "legenda_pt": "Alguns encontram o silêncio no meio do som. Entre os acordes, ele parece ouvir algo que só o coração alcança, e a música vira o jeito de dizer obrigado.",
+  "legenda_en": "Some find silence in the middle of sound. Between the chords, he seems to hear something only the heart can reach, and the music becomes a way of saying thank you.",
+  "hashtags": "#holy4photo #fotografia #photography #louvor #worship #guitarra",
+  "lote": 6,
+  "posicao": null
+ },
+ {
+  "id": "h125",
+  "arquivo": "h125.jpg",
+  "original": "Mulher Cantando Sob Luzes do Palco.png",
+  "origem": "lote2",
+  "w": 941,
+  "h": 1672,
+  "status": "legenda_proposta",
+  "legenda_pt": "Mãos erguidas, olhos fechados: a entrega não precisa de palavras. Em alguns momentos, adorar é simplesmente levantar o que se carrega e confiar.",
+  "legenda_en": "Hands raised, eyes closed: surrender needs no words. In some moments, worship is simply lifting what we carry and trusting.",
+  "hashtags": "#holy4photo #fotografia #photography #adoracao #worship #louvor",
+  "lote": 6,
+  "posicao": null
  }
 ]
