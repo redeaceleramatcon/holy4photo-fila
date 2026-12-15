@@ -36,6 +36,18 @@ def agora():
     return datetime.datetime.now(TZ)
 
 
+def postou_hoje_no_instagram():
+    """True se o perfil ja tem um Reel publicado hoje (horario de Brasilia). Consulta o proprio Instagram,
+    entao vale mesmo que o fila.json desta execucao esteja desatualizado."""
+    r = ig.call('GET', f"{ig.API}/{ig.UID}/media?fields=timestamp&limit=5")
+    hoje = agora().date()
+    for x in r.get('data', []):
+        t = datetime.datetime.strptime(x['timestamp'], '%Y-%m-%dT%H:%M:%S%z').astimezone(TZ)
+        if t.date() == hoje:
+            return True
+    return False
+
+
 def carregar():
     fila = json.load(open(os.path.join(HERE, 'fila.json'), encoding='utf-8'))
     ordem = json.load(open(os.path.join(HERE, 'ordem.json')))
@@ -57,6 +69,9 @@ def main():
         if hoje.weekday() not in DIAS:
             print('Hoje nao e dia de postagem. Nada a fazer.')
             return
+    if not FORCAR and not DRY and postou_hoje_no_instagram():
+        print('O Instagram ja tem um post de hoje. Nada a fazer.')
+        return
     fila, ordem = carregar()
     por_id = {m['id']: m for m in fila}
     if not FORCAR and not DRY:
@@ -97,6 +112,10 @@ def main():
             falta = (alvo - agora()).total_seconds()
             print(f'aguardando {int(falta)} s ate as {HORA:02d}:{MINUTO:02d}')
             time.sleep(min(60, max(1, falta)))
+        # Ultima conferencia: se outra execucao ja publicou enquanto esperavamos, nao publica de novo.
+        if not FORCAR and postou_hoje_no_instagram():
+            print('Outra execucao ja publicou hoje. Abortando sem postar.')
+            return
         ig.publish(estado)
         st = json.load(open(estado))
     m['status'] = 'postada'
